@@ -2346,6 +2346,84 @@ tr.is-current { background: var(--c-surface-3); outline: 2px solid var(--c-accen
 @media (prefers-reduced-motion: reduce) {
   .cell.terrain-difficult, .cell.terrain-half_cover::before, .cell::after { animation: none; }
 }
+/* Chão pintado no editor, por baixo dos quadrados */
+.board { position: relative; }
+.board.has-ground::before {
+  content: ''; position: absolute; pointer-events: none;
+  top: calc(var(--cell) * 0.5); left: 6px; right: 6px; bottom: 6px;
+  background: var(--ground) 0 0 / 100% 100% no-repeat;
+}
+.board.has-ground .cell.terrain-difficult { background: transparent; animation: none; box-shadow: inset -1px -1px 0 rgb(0 0 0 / 0.28), inset 1px 1px 0 rgb(255 235 200 / 0.05); }
+.board.has-ground .cell:nth-child(n) { background-color: transparent; }
+/* Marcadores e rótulos do mapa */
+.map-marks { position: absolute; pointer-events: none; z-index: 4; }
+.bf-board .map-marks { inset: 4px; }
+.board .board-marks { top: calc(var(--cell) * 0.5); left: 6px; right: 6px; bottom: 6px; }
+.bf-path-preview { position: absolute; left: 4px; top: 4px; width: calc(100% - 8px); height: calc(100% - 8px); pointer-events: none; z-index: 5; overflow: visible; }
+.map-mark { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 2px; pointer-events: none; white-space: nowrap; touch-action: none; }
+.map-mark-icon {
+  display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; font-size: 0.95rem; line-height: 1;
+  background: radial-gradient(circle at 35% 30%, #3a5fae, #0f2050);
+  box-shadow: 0 0 0 1.5px #000, 0 0 0 3px #c9a24a, 0 3px 6px rgb(0 0 0 / 0.7);
+}
+.map-mark-label {
+  font-family: var(--font-title); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.03em; color: #fff3c4;
+  padding: 0 5px; border-radius: 4px; background: rgb(10 12 18 / 0.75); box-shadow: 0 0 0 1px rgb(201 162 74 / 0.5);
+}
+.map-mark.mark-text .map-mark-label { background: none; box-shadow: none; font-size: 0.95rem; color: #fff6d6; text-shadow: 0 0 2px #000, 0 0 3px #000, 0 2px 6px #000; }
+.map-mark.is-dm .map-mark-icon { box-shadow: 0 0 0 1.5px #000, 0 0 0 3px #b07cff, 0 3px 6px rgb(0 0 0 / 0.7); }
+.map-mark.is-dm .map-mark-label { outline: 1px dashed #b07cff; outline-offset: 1px; }
+.map-mark-dm { position: absolute; top: -7px; right: -11px; font-size: 0.7rem; filter: drop-shadow(0 0 2px #000); }
+.map-mark.is-picked .map-mark-icon, .map-mark.is-picked.mark-text .map-mark-label { box-shadow: 0 0 0 1.5px #000, 0 0 0 3px #ffd86b, 0 0 12px rgb(255 216 107 / 0.8); }
+.bf-board.mode-marks .map-mark { pointer-events: auto; cursor: grab; }
+.bf-board.mode-marks .map-mark:active { cursor: grabbing; }
+.bf-board.is-pointing { cursor: crosshair; }
+.bf-board.is-pointing .bf-cell:hover, .bf-board.mode-layers .bf-cell:hover { box-shadow: inset -1px -1px 0 rgb(0 0 0 / 0.3), inset 1px 1px 0 rgb(255 235 200 / 0.05); }
+.bf-board.hide-marks .map-mark, .bf-board.hide-dm .map-mark.is-dm { display: none; }
+.bf-board.hide-objects .bf-cell[class*="terrain-"] { background: transparent; }
+.bf-board.hide-grid .bf-cell, .bf-board.hide-grid .bf-cell:hover { box-shadow: none; }
+.bf-mark-bar {
+  position: absolute; z-index: 9; transform: translate(-50%, calc(-100% - 1.5rem)); display: flex; gap: 4px; align-items: center;
+  padding: 5px; border-radius: 10px; background: linear-gradient(180deg, rgb(24 28 36 / 0.96), rgb(10 12 18 / 0.98));
+  box-shadow: 0 0 0 1px #000, 0 0 0 2px #4a4d53, 0 6px 16px rgb(0 0 0 / 0.6);
+}
+.bf-mark-bar.is-below { transform: translate(-50%, 1.6rem); }
+.bf-mark-bar input { width: 9.5rem; padding: 3px 6px; font: inherit; font-size: 0.8rem; }
+.bf-mini {
+  padding: 3px 7px; border-radius: 7px; border: 1px solid rgb(255 255 255 / 0.15); background: rgb(255 255 255 / 0.06);
+  color: #e9dcc0; font: inherit; font-size: 0.72rem; cursor: pointer; white-space: nowrap;
+}
+.bf-mini:hover { background: rgb(255 255 255 / 0.14); }
+.bf-mini.is-active { border-color: #b07cff; background: rgb(140 90 230 / 0.35); color: #f1e6ff; }
+.bf-mini.is-danger:hover { background: rgb(220 70 60 / 0.45); }
+.bf-stamp-art { display: grid; place-items: center; font-size: 1.35rem; background: radial-gradient(circle at 35% 30%, #3a5fae, #0f2050); }
+.bf-stamp-art.is-text { font-family: var(--font-title); font-size: 1rem; color: #fff3c4; background: #2a2620; }
+.bf-path-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 10px; width: 100%; }
+.bf-hint { font-size: 0.7rem; color: #b9ad93; }
+.bf-chip-toggle {
+  display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; border: 1px solid rgb(255 255 255 / 0.18);
+  background: rgb(0 0 0 / 0.3); color: #d9ccb0; font: inherit; font-size: 0.75rem; cursor: pointer;
+}
+.bf-chip-toggle.is-active { border-color: #ffd86b; color: #fff3c4; background: rgb(60 110 200 / 0.35); }
+.bf-layers { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; width: 100%; }
+.bf-layers .bf-hint { width: 100%; text-align: center; }
+.bf-eye { display: inline-block; width: 1.1rem; text-align: center; }
+/* Vista 3D do tabuleiro */
+.board-tools { display: flex; justify-content: flex-end; }
+.board-tilt {
+  display: inline-flex; align-items: center; gap: 4px; padding: 4px 12px; border-radius: 999px; cursor: pointer;
+  border: 1px solid #6b5a3a; background: rgb(10 12 18 / 0.6); color: #e9dcc0; font: inherit; font-size: 0.8rem;
+}
+.board-tilt.is-active { border-color: #ffd86b; color: #fff3c4; background: linear-gradient(180deg, rgb(60 110 200 / 0.7), rgb(18 40 100 / 0.85)); }
+.board-scroll { perspective: 1600px; perspective-origin: 50% 20%; }
+.board { transition: transform 0.5s ease; transform-origin: 50% 55%; }
+.board.is-tilted { transform: rotateX(36deg); transform-style: preserve-3d; }
+.board.is-tilted .cell, .board.is-tilted .board-marks { transform-style: preserve-3d; }
+.board.is-tilted .token { rotate: x -36deg; translate: 0 -14%; transform-origin: 50% 100%; }
+.board.is-tilted .cell.terrain-half_cover::before { rotate: x -36deg; }
+.board.is-tilted .cell.terrain-three_quarters_cover::before { rotate: x -36deg; transform-origin: 50% 90%; }
+.board.is-tilted .map-mark { rotate: x -36deg; transform-origin: 50% 100%; }
+@media (prefers-reduced-motion: reduce) { .board { transition: none; } }
 /* Combate: editor do campo de batalha */
 .bf-row { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-3); }
 .bf-row .field { margin: 0; }
@@ -2357,6 +2435,71 @@ tr.is-current { background: var(--c-surface-3); outline: 2px solid var(--c-accen
   user-select: none; touch-action: none; cursor: crosshair;
 }
 .bf-board.has-battlefield { background: #0d0a09 var(--battlefield) center / cover no-repeat; }
+/* Editor do mapa: palco, chão pintado, cursor do pincel e barra flutuante */
+.bf-stage { position: relative; display: grid; gap: var(--space-3); }
+.bf-board { position: relative; grid-template-columns: repeat(var(--columns), 2.4rem); margin: 0 auto; }
+.bf-board .bf-cell { width: 2.4rem; height: 2.4rem; }
+.bf-board.has-ground::before {
+  content: ''; position: absolute; inset: 4px; pointer-events: none;
+  background: var(--ground) 0 0 / 100% 100% no-repeat;
+}
+.bf-board.is-brushing { cursor: none; }
+.bf-board.is-brushing .bf-cell { pointer-events: none; }
+.bf-brush {
+  position: absolute; z-index: 6; pointer-events: none; opacity: 0; border-radius: 50%;
+  border: 2px solid rgb(255 255 255 / 0.9); box-shadow: 0 0 0 1px rgb(0 0 0 / 0.6), inset 0 0 0 1px rgb(0 0 0 / 0.4);
+  transition: opacity 0.12s ease;
+}
+.bf-board .bf-cell.terrain-half_cover { background: var(--art-tree) 50% 100% / auto 100% no-repeat; }
+.bf-dock {
+  position: sticky; bottom: 10px; z-index: 8; justify-self: center; width: min(100%, 46rem);
+  display: grid; gap: 6px; padding: 8px 10px;
+  background: linear-gradient(180deg, rgb(24 28 36 / 0.94), rgb(10 12 18 / 0.96)), var(--tex-stone);
+  border-radius: 14px;
+  box-shadow: 0 0 0 1px #000, 0 0 0 3px #4a4d53, 0 0 0 4px #111214, 0 10px 26px rgb(0 0 0 / 0.65);
+}
+.bf-dock-panel { min-height: 3.4rem; display: flex; align-items: center; }
+.bf-dock-tools { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px; border-top: 1px solid rgb(255 255 255 / 0.08); padding-top: 6px; }
+.bf-tool {
+  display: inline-flex; flex-direction: column; align-items: center; gap: 1px; min-width: 3.4rem; padding: 4px 6px;
+  border: 1px solid transparent; border-radius: 9px; background: transparent; color: #d9ccb0; font: inherit; cursor: pointer;
+}
+.bf-tool:hover:not(:disabled) { background: rgb(255 255 255 / 0.07); color: #fff3c4; }
+.bf-tool.is-active { background: linear-gradient(180deg, rgb(60 110 200 / 0.65), rgb(18 40 100 / 0.85)); border-color: #b8913f; color: #fff0a8; box-shadow: 0 0 10px rgb(92 160 255 / 0.4); }
+.bf-tool:disabled { opacity: 0.35; cursor: not-allowed; }
+.bf-tool-icon { font-size: 1.15rem; line-height: 1.2; }
+.bf-tool-label { font-size: 0.68rem; letter-spacing: 0.03em; }
+.bf-sep { width: 1px; align-self: stretch; margin: 2px 4px; background: rgb(255 255 255 / 0.12); }
+.bf-swatches { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px; width: 100%; justify-content: center; }
+.bf-swatch {
+  display: inline-flex; flex-direction: column; align-items: center; gap: 3px; width: 4.1rem; padding: 0;
+  border: 0; background: none; color: #d9ccb0; font: inherit; cursor: pointer;
+}
+.bf-swatch-art {
+  display: block; width: 3rem; height: 2.4rem; border-radius: 8px; background-size: 72px 72px;
+  box-shadow: 0 0 0 1px #000, 0 0 0 2px rgb(255 255 255 / 0.12), inset 0 0 8px rgb(0 0 0 / 0.35);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.bf-swatch:hover .bf-swatch-art { transform: translateY(-2px); }
+.bf-swatch.is-active .bf-swatch-art { box-shadow: 0 0 0 2px #000, 0 0 0 4px #ffd86b, 0 0 12px rgb(255 216 107 / 0.55); }
+.bf-swatch.is-active .bf-swatch-label { color: #fff3c4; font-weight: 700; }
+.bf-swatch-label { font-size: 0.68rem; line-height: 1.1; text-align: center; }
+.bf-swatch-art.is-object { background: #3b3124 no-repeat center / 80% 80%; }
+.bf-swatch-art.art-wall { background: var(--art-wall) center / 100% 100% no-repeat; }
+.bf-swatch-art.art-half_cover { background: #4a5a33 var(--art-tree) 50% 100% / auto 92% no-repeat; }
+.bf-swatch-art.art-three_quarters_cover { background: #5a4d3a var(--art-rock) center / 80% 80% no-repeat; }
+.bf-swatch-art.art-clear { background: repeating-linear-gradient(45deg, #2a2a2a 0 6px, #3a3a3a 6px 12px); position: relative; }
+.bf-swatch-art.art-clear::after { content: '✕'; position: absolute; inset: 0; display: grid; place-items: center; color: #ff9a8a; font-size: 1.2rem; }
+.bf-sizes { display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; padding-left: 10px; border-left: 1px solid rgb(255 255 255 / 0.1); align-self: center; }
+.bf-sizes-title { font-size: 0.68rem; color: #b9ad93; margin-right: 2px; }
+.bf-size { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; border: 1px solid rgb(255 255 255 / 0.15); background: rgb(0 0 0 / 0.3); cursor: pointer; }
+.bf-size span { display: block; border-radius: 50%; background: #e9dcc0; }
+.bf-size.is-active { border-color: #ffd86b; box-shadow: 0 0 8px rgb(255 216 107 / 0.5); }
+.bf-size.is-active span { background: #ffd86b; }
+.bf-place { width: 100%; }
+.bf-place-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.bf-place-foot p { margin: 0; }
+.bf-help { font-size: var(--text-sm); }
 .bf-cell {
   display: grid; place-items: center; width: 1.8rem; height: 1.8rem; font-size: 0; color: transparent;
   background: transparent; box-shadow: inset -1px -1px 0 rgb(0 0 0 / 0.3), inset 1px 1px 0 rgb(255 235 200 / 0.05);
@@ -12601,14 +12744,35 @@ window.RPG = { data: {"active_effects":[],"armors":[{"id":"padded_armor","item_i
     }
 
     const field = RPG.ui.battlefield ? RPG.ui.battlefield.image(db) : null;
+    // Chão pintado no editor (só se o campo salvo tiver o mesmo tamanho do combate).
+    const ground = RPG.ui.battlefieldMap ? RPG.ui.battlefieldMap.groundImage(db, width, height) : null;
+    const style = { '--columns': width };
+    if (field) style['--battlefield'] = `url("${field}")`;
+    if (ground) style['--ground'] = `url("${ground}")`;
+    const marks = RPG.ui.battlefieldMap ? RPG.ui.battlefieldMap.marksFor(db, width, height, options.dm !== false) : null;
+    let tilted = false;
+    try { tilted = globalThis.localStorage.getItem('rpg-board-tilt') === '1'; } catch (_) { /* sem armazenamento */ }
     const grid = h('div', {
-      class: ['board', field && 'has-battlefield'], role: 'group', testid: 'board',
+      class: ['board', field && 'has-battlefield', ground && 'has-ground', tilted && 'is-tilted'], role: 'group', testid: 'board',
       'aria-label': `Tabuleiro ${width} por ${height}. Use as setas para andar entre os quadrados e Enter para escolher.`,
-      style: field ? { '--columns': width, '--battlefield': `url("${field}")` } : { '--columns': width },
-    }, Array.from({ length: height }, (_, y) => Array.from({ length: width }, (__, x) => cell(x, y))));
+      style,
+    }, Array.from({ length: height }, (_, y) => Array.from({ length: width }, (__, x) => cell(x, y))), marks);
+
+    // Vista 3D: inclina o tabuleiro; tokens, árvores e marcadores ficam de pé.
+    const tilt = h('button', {
+      type: 'button', class: ['board-tilt', tilted && 'is-active'], testid: 'board-tilt', 'aria-pressed': tilted ? 'true' : 'false',
+      title: 'Inclinar o tabuleiro (vista 3D)',
+      onClick: (event) => {
+        const on = !grid.classList.contains('is-tilted');
+        grid.classList.toggle('is-tilted', on);
+        event.currentTarget.classList.toggle('is-active', on);
+        event.currentTarget.setAttribute('aria-pressed', on ? 'true' : 'false');
+        try { globalThis.localStorage.setItem('rpg-board-tilt', on ? '1' : '0'); } catch (_) { /* sem armazenamento */ }
+      },
+    }, h('span', { 'aria-hidden': 'true' }, '⛰'), ' Vista 3D');
 
     globalThis.setTimeout(() => playMoves(state), 0);
-    return h('div', { class: 'board-wrap' }, h('div', { class: 'board-scroll' }, grid));
+    return h('div', { class: 'board-wrap' }, h('div', { class: 'board-tools' }, tilt), h('div', { class: 'board-scroll' }, grid));
   }
 
   (RPG.ui = RPG.ui || {}).combatBoard = { render, TERRAIN, key, queueMoves };
@@ -16716,26 +16880,83 @@ window.RPG = { data: {"active_effects":[],"armors":[{"id":"padded_armor","item_i
     };
   }
 
+  // ---------- chão pintado ----------
+  // Cada quadrado tem SUB × SUB pedacinhos de chão; "ground" guarda um caractere por pedacinho
+  // ('0' = sem pintura, '1'..'8' = BIOMES). Os objetos (parede, árvore, rocha) ficam em "objects",
+  // e "cells" é o terreno que o motor de combate usa: objetos + terreno difícil vindo do chão.
+  const SUB = 4;
+  const BIOMES = [
+    { id: 'grass', label: 'Grama' },
+    { id: 'dirt', label: 'Terra' },
+    { id: 'sand', label: 'Areia' },
+    { id: 'snow', label: 'Neve' },
+    { id: 'stone', label: 'Piso de pedra' },
+    { id: 'mud', label: 'Lama', difficult: true },
+    { id: 'forest', label: 'Mata fechada', difficult: true },
+    { id: 'water', label: 'Água', difficult: true },
+  ];
+  const BIOME_CHAR = Object.fromEntries(BIOMES.map((b, i) => [b.id, String(i + 1)]));
+  const DIFFICULT_CHARS = new Set(BIOMES.filter((b) => b.difficult).map((b) => BIOME_CHAR[b.id]));
+  const OBJECTS = ['wall', 'half_cover', 'three_quarters_cover'];
+
+  const emptyGround = (w, h, ch) => (ch || '0').repeat(w * SUB * h * SUB);
+
+  // Terreno por quadrado: objeto, senão difícil se metade ou mais do chão for água, lama ou mata.
+  function effective(map) {
+    const out = map.objects.map((c) => ({ x: c.x, y: c.y, terrain: c.terrain }));
+    const taken = new Set(out.map((c) => `${c.x},${c.y}`));
+    const g = map.ground;
+    if (!g) return out;
+    const row = map.width * SUB;
+    for (let y = 0; y < map.height; y += 1) {
+      for (let x = 0; x < map.width; x += 1) {
+        if (taken.has(`${x},${y}`)) continue;
+        let n = 0;
+        for (let sy = 0; sy < SUB; sy += 1) for (let sx = 0; sx < SUB; sx += 1) if (DIFFICULT_CHARS.has(g[(y * SUB + sy) * row + x * SUB + sx])) n += 1;
+        if (n * 2 >= SUB * SUB) out.push({ x, y, terrain: 'difficult' });
+      }
+    }
+    return out;
+  }
+
+  // Mapa antigo (só quadrados) para o novo formato: terreno difícil vira água pintada.
+  function normalize(m, baseBiome) {
+    const w = m.width;
+    const h = m.height;
+    const valid = typeof m.ground === 'string' && m.ground.length === w * SUB * h * SUB;
+    const chars = (valid ? m.ground : emptyGround(w, h, baseBiome ? BIOME_CHAR[baseBiome] : '0')).split('');
+    const objects = (Array.isArray(m.objects) ? m.objects : (m.cells || []))
+      .filter((c) => OBJECTS.includes(c.terrain) && c.x < w && c.y < h).map((c) => ({ x: c.x, y: c.y, terrain: c.terrain }));
+    if (!valid) {
+      for (const c of (m.cells || []).filter((x) => x.terrain === 'difficult' && x.x < w && x.y < h)) {
+        for (let sy = 0; sy < SUB; sy += 1) for (let sx = 0; sx < SUB; sx += 1) chars[(c.y * SUB + sy) * w * SUB + c.x * SUB + sx] = BIOME_CHAR.water;
+      }
+    }
+    const map = { name: String(m.name || 'Campo de batalha'), layout: m.layout || 'blank', width: w, height: h, ground: chars.join(''), objects,
+      marks: cleanMarks(m.marks, w, h) };
+    map.cells = effective(map);
+    return map;
+  }
+
   function load(db) {
     const row = (db.campaign_notes || []).find((r) => r.id === NOTE_ID);
     if (row && row.text) {
       try {
         const m = JSON.parse(row.text);
         if (m && Array.isArray(m.cells)) {
-          return {
-            name: String(m.name || 'Campo de batalha'), layout: m.layout || 'blank', description: String(m.description || ''),
-            width: clampSize(m.width, 12), height: clampSize(m.height, 10),
-            cells: m.cells.filter((c) => TERRAINS.includes(c.terrain)),
-          };
+          return normalize({ ...m, width: clampSize(m.width, 12), height: clampSize(m.height, 10) });
         }
       } catch (error) { /* nota corrompida: volta ao original */ }
     }
-    return original(db);
+    return normalize(original(db));
   }
 
-  async function save(ctx, map) {
+  async function save(ctx, input) {
+    const map = { ...input, cells: effective(input) };
     const text = JSON.stringify({
-      name: map.name, layout: map.layout, description: map.description || '', width: map.width, height: map.height,
+      name: map.name, layout: map.layout, width: map.width, height: map.height, ground: map.ground,
+      objects: map.objects.map((c) => ({ x: c.x, y: c.y, terrain: c.terrain })),
+      marks: cleanMarks(map.marks, map.width, map.height),
       cells: map.cells.map((c) => ({ x: c.x, y: c.y, terrain: c.terrain })),
     });
     const saved = await ctx.store.update((draft) => {
@@ -16937,10 +17158,16 @@ window.RPG = { data: {"active_effects":[],"armors":[{"id":"padded_armor","item_i
     return cells;
   }
 
+  // Chão de base de cada modelo pronto.
+  const LAYOUT_GROUND = { open: 'grass', forest: 'grass', river: 'grass', camp: 'grass', ruins: 'dirt', room: 'stone', corridor: 'stone', cave: 'dirt' };
+
   function fromLayout(db, layout, width, height, seed) {
-    if (layout === 'original') return original(db);
+    if (layout === 'original') return normalize(original(db));
     const label = (LAYOUTS.find((l) => l.id === layout) || LAYOUTS[1]).label;
-    return { name: label, layout, description: '', width, height, cells: build(width, height, layout, {}, seed) };
+    // "Travessia de rio" é campo aberto com rio e ponte (o rio é um detalhe, não uma base).
+    const cells = build(width, height, layout === 'river' ? 'open' : layout, {}, seed);
+    const map = normalize({ name: label, layout, width, height, cells }, LAYOUT_GROUND[layout]);
+    return layout === 'river' ? addRiver(map, seed, true) : map;
   }
 
   // Lê a descrição e devolve { map, understood: [rótulos] }.
@@ -16954,38 +17181,440 @@ window.RPG = { data: {"active_effects":[],"armors":[{"id":"padded_armor","item_i
     if (has.small) { w = Math.min(w, 10); h = Math.min(h, 8); }
     if (has.large) { w = Math.max(w, 20); h = Math.max(h, 14); }
     if (has.bridge && !has.river) has.river = true;
-    const cells = build(w, h, base, has, seed);
+    const river = has.river;
+    const cells = build(w, h, base, { ...has, river: false }, seed);
     const words = found.map((x) => x.label);
     const features = found.filter((x) => !x.base && !['small', 'large'].includes(x.id)).map((x) => x.label);
     const baseLabel = (WORDS.find((x) => x.id === base) || { label: 'campo aberto' }).label;
     const title = `${baseLabel[0].toUpperCase()}${baseLabel.slice(1)}${features.length ? ` com ${features.join(', ')}` : ''}`;
-    return { map: { name: title, layout: base, description: text, width: w, height: h, cells }, understood: words };
+    const map = normalize({ name: title, layout: base, width: w, height: h, cells }, LAYOUT_GROUND[base] || 'grass');
+    return { map: river ? addRiver(map, seed, has.bridge || has.road) : map, understood: words };
   }
 
+  // Muda o tamanho mantendo o que já foi pintado no canto de cima à esquerda.
   function resize(map, width, height) {
-    return { ...map, width, height, cells: map.cells.filter((c) => c.x < width && c.y < height) };
+    const oldRow = map.width * SUB;
+    const row = width * SUB;
+    const chars = emptyGround(width, height).split('');
+    for (let y = 0; y < Math.min(map.height, height) * SUB; y += 1) {
+      for (let x = 0; x < Math.min(map.width, width) * SUB; x += 1) chars[y * row + x] = map.ground[y * oldRow + x];
+    }
+    const next = { ...map, width, height, ground: chars.join(''), objects: map.objects.filter((c) => c.x < width && c.y < height),
+      marks: (map.marks || []).filter((m) => m.x < width && m.y < height) };
+    next.cells = effective(next);
+    return next;
+  }
+
+  // ---------- caminhos (rios e estradas) ----------
+  const PATH_KINDS = [
+    { id: 'river', label: 'Rio', biome: 'water', wobble: 0.35, color: '#3f8fc4' },
+    { id: 'road', label: 'Estrada', biome: 'dirt', wobble: 0.12, color: '#a0703f' },
+    { id: 'paved', label: 'Calçada', biome: 'stone', wobble: 0, color: '#9a958c' },
+    { id: 'trail', label: 'Trilha de areia', biome: 'sand', wobble: 0.2, color: '#e0c486' },
+  ];
+  const PATH_WIDTHS = [{ id: 1.3, label: 'Fino' }, { id: 2.2, label: 'Médio' }, { id: 3.4, label: 'Largo' }];
+
+  // Curva suave (Catmull-Rom) que passa pelos pontos clicados (em quadrados).
+  function smooth(points, perUnit) {
+    if (points.length < 3) return points.slice();
+    const out = [];
+    const p = [points[0], ...points, points[points.length - 1]];
+    const at = (a, b, c, d, t) => {
+      const t2 = t * t;
+      const t3 = t2 * t;
+      return 0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t2 + (3 * b - a - 3 * c + d) * t3);
+    };
+    for (let i = 1; i < p.length - 2; i += 1) {
+      const [a, b, c, d] = [p[i - 1], p[i], p[i + 1], p[i + 2]];
+      const n = Math.max(2, Math.ceil(Math.hypot(c.x - b.x, c.y - b.y) * perUnit));
+      for (let s = 0; s < n; s += 1) out.push({ x: at(a.x, b.x, c.x, d.x, s / n), y: at(a.y, b.y, c.y, d.y, s / n) });
+    }
+    out.push(points[points.length - 1]);
+    return out;
+  }
+
+  // Pinta um caminho no chão. points em quadrados; rad em pedacinhos; wobble varia a largura (rios).
+  function strokePath(map, points, biome, rad, wobble, seed) {
+    if (!points || points.length < 2) return map;
+    const chars = map.ground.split('');
+    const row = map.width * SUB;
+    const rows = map.height * SUB;
+    const ch = BIOME_CHAR[biome] || BIOME_CHAR.water;
+    const r = rng(seed || 7);
+    const p1 = r() * 10;
+    const p2 = r() * 10;
+    const curve = smooth(points, 3);
+    let dist = 0;
+    let prev = curve[0];
+    const dabAt = (cx, cy, rr) => {
+      for (let y = Math.floor(cy - rr); y <= Math.ceil(cy + rr); y += 1) {
+        for (let x = Math.floor(cx - rr); x <= Math.ceil(cx + rr); x += 1) {
+          if (x < 0 || y < 0 || x >= row || y >= rows) continue;
+          if ((x + 0.5 - cx) ** 2 + (y + 0.5 - cy) ** 2 <= rr * rr + 0.2) chars[y * row + x] = ch;
+        }
+      }
+    };
+    for (const pt of curve) {
+      const seg = Math.hypot(pt.x - prev.x, pt.y - prev.y);
+      const steps = Math.max(1, Math.ceil((seg * SUB) / 0.6));
+      for (let s = 1; s <= steps; s += 1) {
+        const x = prev.x + ((pt.x - prev.x) * s) / steps;
+        const y = prev.y + ((pt.y - prev.y) * s) / steps;
+        const d = dist + (seg * s) / steps;
+        const k = 1 + wobble * (Math.sin(d * 1.1 + p1) * 0.6 + Math.sin(d * 2.7 + p2) * 0.4);
+        dabAt(x * SUB, y * SUB, Math.max(0.8, rad * k));
+      }
+      dist += seg;
+      prev = pt;
+    }
+    if (curve.length === 1) dabAt(curve[0].x * SUB, curve[0].y * SUB, rad);
+    const next = { ...map, ground: chars.join('') };
+    next.cells = effective(next);
+    return next;
+  }
+
+  // Rio sinuoso de cima a baixo, com um vau de terra para atravessar (modelos prontos).
+  function addRiver(map, seed, ford) {
+    const r = rng(seed + 11);
+    const w = map.width;
+    const h = map.height;
+    const pts = [];
+    const n = Math.max(3, Math.round(h / 2.5));
+    for (let i = 0; i <= n; i += 1) pts.push({ x: w / 2 + (r() - 0.5) * w * 0.32, y: -0.6 + ((h + 1.2) * i) / n });
+    let next = strokePath(map, pts, 'water', w >= 16 ? 3.6 : 2.6, 0.35, seed);
+    if (ford) {
+      const y = h / 2 + (r() - 0.5) * 2;
+      next = strokePath(next, [{ x: -0.5, y }, { x: w * 0.3, y: y + (r() - 0.5) * 1.5 }, { x: w * 0.7, y: y + (r() - 0.5) * 1.5 }, { x: w + 0.5, y }], 'dirt', 1.6, 0.12, seed + 3);
+    }
+    // Objetos no meio da água somem.
+    const wet = new Set(effective({ ...next, objects: [] }).map((c) => `${c.x},${c.y}`));
+    next.objects = next.objects.filter((o) => !wet.has(`${o.x},${o.y}`));
+    next.cells = effective(next);
+    return next;
+  }
+
+  // ---------- marcadores e rótulos ----------
+  const STAMPS = [
+    { id: 'text', label: 'Texto', icon: 'Aa' },
+    { id: 'tower', label: 'Torre', icon: '🏰' },
+    { id: 'camp', label: 'Acampamento', icon: '⛺' },
+    { id: 'door', label: 'Porta', icon: '🚪' },
+    { id: 'treasure', label: 'Tesouro', icon: '💰' },
+    { id: 'danger', label: 'Perigo', icon: '☠️' },
+    { id: 'trap', label: 'Armadilha', icon: '⚠️' },
+    { id: 'flag', label: 'Bandeira', icon: '🚩' },
+    { id: 'poi', label: 'Ponto de interesse', icon: '📍' },
+  ];
+  const STAMP = Object.fromEntries(STAMPS.map((s) => [s.id, s]));
+
+  function cleanMarks(list, w, h) {
+    return (Array.isArray(list) ? list : []).filter((m) => m && STAMP[m.kind] && Number.isFinite(m.x) && Number.isFinite(m.y))
+      .map((m) => ({ id: String(m.id || `m${Math.random().toString(36).slice(2, 9)}`), kind: m.kind,
+        x: Math.max(0, Math.min(w, m.x)), y: Math.max(0, Math.min(h, m.y)), text: String(m.text || '').slice(0, 60), dm: Boolean(m.dm) }))
+      .filter((m) => m.x < w && m.y < h);
+  }
+
+  // Camada de marcadores por cima do mapa (posições em % do tamanho do campo).
+  function markLayer(map, list, opts) {
+    const { h } = RPG.ui.dom;
+    const o = opts || {};
+    return h('div', { class: ['map-marks', o.className], 'aria-hidden': o.interactive ? null : 'true' }, list.map((m) => {
+      const s = STAMP[m.kind];
+      const text = m.text || (m.kind === 'text' ? '' : s.label);
+      return h('div', {
+        class: ['map-mark', `mark-${m.kind}`, m.dm && 'is-dm', o.picked === m.id && 'is-picked'],
+        testid: `mark-${m.id}`, 'data-mark': m.id, title: m.dm ? `${text} (só o Mestre vê)` : text,
+        style: { left: `${(m.x / map.width) * 100}%`, top: `${(m.y / map.height) * 100}%` },
+        onPointerdown: o.onPointerdown ? (event) => o.onPointerdown(event, m) : null,
+      },
+      m.kind === 'text' ? null : h('span', { class: 'map-mark-icon', 'aria-hidden': 'true' }, s.icon),
+      text ? h('span', { class: 'map-mark-label' }, text) : null,
+      m.dm ? h('span', { class: 'map-mark-dm', 'aria-hidden': 'true' }, '👁') : null);
+    }));
+  }
+
+  // Marcadores do campo salvo para o tabuleiro de combate (os do Mestre só para o Mestre).
+  function marksFor(db, width, height, dm) {
+    const map = load(db);
+    if (map.width !== width || map.height !== height) return null;
+    const list = map.marks.filter((m) => dm || !m.dm);
+    return list.length ? markLayer(map, list, { className: 'board-marks' }) : null;
+  }
+
+  // ---------- texturas do chão (desenhadas aqui, sem imagens externas) ----------
+  const TEX = 128;
+  const texCache = {};
+  function texture(id) {
+    if (texCache[id]) return texCache[id];
+    const c = globalThis.document.createElement('canvas');
+    c.width = TEX; c.height = TEX;
+    const g = c.getContext('2d');
+    const r = rng(id.split('').reduce((n, ch) => n * 31 + ch.charCodeAt(0), 7));
+    const rand = (a, b) => a + r() * (b - a);
+    const pick = (list) => list[Math.floor(r() * list.length)];
+    // Desenha repetindo nas bordas, para a textura emendar sem costura.
+    const wrap = (draw) => { for (const ox of [-TEX, 0, TEX]) for (const oy of [-TEX, 0, TEX]) { g.save(); g.translate(ox, oy); draw(); g.restore(); } };
+    const dot = (x, y, rad, color, alpha) => wrap(() => { g.globalAlpha = alpha === undefined ? 1 : alpha; g.fillStyle = color; g.beginPath(); g.arc(x, y, rad, 0, Math.PI * 2); g.fill(); g.globalAlpha = 1; });
+    const ellipse = (x, y, rx, ry, color, alpha) => wrap(() => { g.globalAlpha = alpha === undefined ? 1 : alpha; g.fillStyle = color; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); g.fill(); g.globalAlpha = 1; });
+    const fill = (color) => { g.fillStyle = color; g.fillRect(0, 0, TEX, TEX); };
+    const speckle = (n, colors, size) => { for (let i = 0; i < n; i += 1) dot(rand(0, TEX), rand(0, TEX), rand(0.5, size || 1.4), pick(colors), rand(0.4, 0.9)); };
+    const patches = (n, colors, min, max) => { for (let i = 0; i < n; i += 1) ellipse(rand(0, TEX), rand(0, TEX), rand(min, max), rand(min, max) * 0.7, pick(colors), rand(0.12, 0.3)); };
+    if (id === 'grass') {
+      fill('#5a8a3a');
+      patches(14, ['#6f9e47', '#4c7a30', '#7aa850'], 10, 26);
+      speckle(500, ['#6a9a45', '#4f7a33', '#77a84f', '#87b55c'], 1.2);
+      for (let i = 0; i < 90; i += 1) {
+        const x = rand(0, TEX); const y = rand(0, TEX); const len = rand(2, 4.5); const lean = rand(-1.5, 1.5);
+        wrap(() => { g.strokeStyle = pick(['#3e6a28', '#4a7a2f', '#8dbb5e']); g.lineWidth = 1; g.beginPath(); g.moveTo(x, y); g.lineTo(x + lean, y - len); g.stroke(); });
+      }
+      for (let i = 0; i < 7; i += 1) dot(rand(0, TEX), rand(0, TEX), 1.1, pick(['#efe6a6', '#f2f2f2', '#d9a6d6']), 0.9);
+    } else if (id === 'dirt') {
+      fill('#7a5a3a');
+      patches(14, ['#8a6a46', '#664a2f', '#93714b'], 8, 22);
+      speckle(450, ['#8b6b47', '#6a4c30', '#9b7b55'], 1.3);
+      for (let i = 0; i < 26; i += 1) { const x = rand(0, TEX); const y = rand(0, TEX); const s = rand(1.2, 2.6); ellipse(x + 0.8, y + 0.9, s, s * 0.75, '#3d2c1c', 0.5); ellipse(x, y, s, s * 0.75, pick(['#a39484', '#8e8170', '#b3a48f']), 1); }
+    } else if (id === 'sand') {
+      fill('#d8c18c');
+      patches(12, ['#e3cf9d', '#c9b07a', '#e9d8ab'], 10, 26);
+      speckle(600, ['#c9ae78', '#e7d6a6', '#b89c66'], 0.9);
+      for (let i = 0; i < 7; i += 1) {
+        const y = rand(0, TEX); const amp = rand(1.5, 3);
+        wrap(() => { g.strokeStyle = 'rgba(160,130,80,0.35)'; g.lineWidth = 1.2; g.beginPath(); for (let x = -4; x <= TEX + 4; x += 4) g.lineTo(x, y + Math.sin((x / TEX) * Math.PI * 4) * amp); g.stroke(); });
+      }
+    } else if (id === 'snow') {
+      fill('#e8eef5');
+      patches(16, ['#d2dce9', '#f6f9fc', '#c9d5e4'], 10, 28);
+      speckle(260, ['#ffffff', '#cfd9e6'], 1);
+    } else if (id === 'stone') {
+      fill('#3d3a35');
+      const rows = 4; const hgt = TEX / rows;
+      for (let ry = 0; ry < rows; ry += 1) {
+        let x = rand(0, 20) - (ry % 2 ? 16 : 0);
+        const end = x + TEX;
+        while (x < end) {
+          const w = Math.min(rand(22, 40), end - x);
+          const tone = pick(['#77736a', '#6b675f', '#817c72', '#625f58', '#8a857a']);
+          const sx = x; const sy = ry * hgt;
+          wrap(() => {
+            g.fillStyle = tone; g.fillRect(sx + 1.5, sy + 1.5, w - 3, hgt - 3);
+            g.fillStyle = 'rgba(255,255,255,0.10)'; g.fillRect(sx + 1.5, sy + 1.5, w - 3, 2);
+            g.fillStyle = 'rgba(0,0,0,0.22)'; g.fillRect(sx + 1.5, sy + hgt - 4, w - 3, 2.5);
+          });
+          x += w;
+        }
+      }
+      speckle(260, ['#4e4b45', '#8f8a80'], 0.9);
+      patches(6, ['#4f6b3a'], 3, 7);
+    } else if (id === 'mud') {
+      fill('#574230');
+      patches(14, ['#4a3726', '#634c37', '#3f2f22'], 8, 22);
+      speckle(380, ['#6a523b', '#46352a'], 1.2);
+      for (let i = 0; i < 6; i += 1) { const x = rand(0, TEX); const y = rand(0, TEX); const s = rand(5, 11); ellipse(x, y, s, s * 0.6, '#3b3a36', 0.85); ellipse(x - s * 0.25, y - s * 0.15, s * 0.45, s * 0.18, '#8a9aa0', 0.35); }
+    } else if (id === 'forest') {
+      fill('#22361a');
+      speckle(200, ['#1a2a14', '#2c4421'], 1.5);
+      const trees = [];
+      for (let i = 0; i < 46; i += 1) trees.push([rand(0, TEX), rand(0, TEX), rand(8, 15)]);
+      trees.sort((a, b) => a[1] - b[1]);
+      for (const [x, y, s] of trees) dot(x + 2.5, y + 3, s, '#0f1a0b', 0.55);
+      for (const [x, y, s] of trees) {
+        const tone = pick(['#2f5a24', '#376a2a', '#41762f', '#2a5020', '#4a7f33']);
+        dot(x, y, s, tone, 1);
+        for (let k = 0; k < 5; k += 1) dot(x + rand(-s, s) * 0.6, y + rand(-s, s) * 0.6, s * rand(0.3, 0.5), tone, 1);
+        dot(x - s * 0.3, y - s * 0.35, s * 0.45, '#68a046', 0.45);
+        dot(x - s * 0.35, y - s * 0.4, s * 0.2, '#8cc060', 0.35);
+      }
+    } else if (id === 'water') {
+      fill('#2b6787');
+      patches(12, ['#347797', '#245a77', '#3b83a2'], 12, 30);
+      for (let i = 0; i < 26; i += 1) {
+        const x = rand(0, TEX); const y = rand(0, TEX); const w = rand(5, 12);
+        wrap(() => { g.strokeStyle = 'rgba(170,215,230,0.45)'; g.lineWidth = 1.1; g.beginPath(); g.moveTo(x - w, y); g.quadraticCurveTo(x, y - 2.5, x + w, y); g.stroke(); });
+      }
+    }
+    const data = g.getImageData(0, 0, TEX, TEX).data;
+    texCache[id] = { data, url: c.toDataURL() };
+    return texCache[id];
+  }
+
+  // Ruído suave (bordas orgânicas e variação de luz).
+  const noiseCache = {};
+  function noise(W, H, cell) {
+    const key = `${W}x${H}x${cell}`;
+    if (noiseCache[key]) return noiseCache[key];
+    const r = rng(9173);
+    const octave = (size, amp, out) => {
+      const gw = Math.ceil(W / size) + 2;
+      const gh = Math.ceil(H / size) + 2;
+      const lat = new Float32Array(gw * gh).map(() => r() - 0.5);
+      for (let y = 0; y < H; y += 1) {
+        const fy = y / size; const iy = Math.floor(fy); let ty = fy - iy; ty = ty * ty * (3 - 2 * ty);
+        for (let x = 0; x < W; x += 1) {
+          const fx = x / size; const ix = Math.floor(fx); let tx = fx - ix; tx = tx * tx * (3 - 2 * tx);
+          const a = lat[iy * gw + ix]; const b = lat[iy * gw + ix + 1];
+          const c2 = lat[(iy + 1) * gw + ix]; const d = lat[(iy + 1) * gw + ix + 1];
+          out[y * W + x] += amp * ((a + (b - a) * tx) * (1 - ty) + (c2 + (d - c2) * tx) * ty);
+        }
+      }
+    };
+    const out = new Float32Array(W * H);
+    octave(cell, 1, out);
+    octave(cell / 2.3, 0.5, out);
+    for (const k of Object.keys(noiseCache)) delete noiseCache[k];
+    noiseCache[key] = out;
+    return out;
+  }
+
+  // Desenha o chão pintado como imagem (data URL). P = pixels por quadrado.
+  const groundCache = new Map();
+  function renderGround(map, P) {
+    const g = map.ground;
+    if (!g || !/[1-9]/.test(g) || !globalThis.document) return null;
+    const key = `${P}|${map.width}x${map.height}|${g}`;
+    if (groundCache.has(key)) return groundCache.get(key);
+    const doc = globalThis.document;
+    const w = map.width * SUB;
+    const h = map.height * SUB;
+    const W = map.width * P;
+    const H = map.height * P;
+    const sub = P / SUB;
+    const pad = 3;
+    const present = [...new Set(g.split(''))].map(Number).sort((a, b) => a - b);
+    const big = doc.createElement('canvas');
+    big.width = W; big.height = H;
+    const bg = big.getContext('2d', { willReadFrequently: true });
+    const small = doc.createElement('canvas');
+    small.width = w + pad * 2; small.height = h + pad * 2;
+    const sg = small.getContext('2d');
+    // Para cada tipo de chão: máscara borrada (0..1) do tamanho final.
+    const masks = {};
+    for (const b of present) {
+      const img = sg.createImageData(small.width, small.height);
+      for (let y = 0; y < small.height; y += 1) {
+        const cy = Math.min(h - 1, Math.max(0, y - pad));
+        for (let x = 0; x < small.width; x += 1) {
+          const cx = Math.min(w - 1, Math.max(0, x - pad));
+          if (Number(g[cy * w + cx]) === b) { const i = (y * small.width + x) * 4; img.data[i] = 255; img.data[i + 1] = 255; img.data[i + 2] = 255; img.data[i + 3] = 255; }
+        }
+      }
+      sg.putImageData(img, 0, 0);
+      bg.clearRect(0, 0, W, H);
+      bg.imageSmoothingEnabled = true;
+      bg.filter = `blur(${Math.max(1, sub * 0.85)}px)`;
+      bg.drawImage(small, -pad * sub, -pad * sub, small.width * sub, small.height * sub);
+      bg.filter = 'none';
+      const data = bg.getImageData(0, 0, W, H).data;
+      const m = new Float32Array(W * H);
+      for (let i = 0; i < m.length; i += 1) m[i] = data[i * 4 + 3] / 255;
+      masks[b] = m;
+    }
+    const N = noise(W, H, Math.max(4, sub * 1.7));
+    const tex = {};
+    for (const b of present) if (b) tex[b] = texture(BIOMES[b - 1].id).data;
+    const WATER = Number(BIOME_CHAR.water);
+    const FOREST = Number(BIOME_CHAR.forest);
+    const scale = 40 / P;
+    const out = bg.createImageData(W, H);
+    const o = out.data;
+    for (let y = 0; y < H; y += 1) {
+      const ty = Math.floor(y * scale) & (TEX - 1);
+      for (let x = 0; x < W; x += 1) {
+        const i = y * W + x;
+        const n = N[i];
+        let best = -1; let bv = -9; let sec = -1; let sv = -9;
+        for (const b of present) {
+          const v = masks[b][i] + n * (b === 0 ? 0.25 : 0.4);
+          if (v > bv) { sec = best; sv = bv; best = b; bv = v; } else if (v > sv) { sec = b; sv = v; }
+        }
+        if (best === 0) continue;
+        const m = bv - sv;
+        const ti = (ty * TEX + (Math.floor(x * scale) & (TEX - 1))) * 4;
+        const t1 = tex[best];
+        let R = t1[ti]; let G = t1[ti + 1]; let B = t1[ti + 2];
+        // Transição macia entre dois chãos de terra firme.
+        if (sec > 0 && best !== WATER && sec !== WATER && m < 0.1) {
+          const t2 = tex[sec]; const k = 0.5 * (1 - m / 0.1);
+          R += (t2[ti] - R) * k; G += (t2[ti + 1] - G) * k; B += (t2[ti + 2] - B) * k;
+        }
+        // Água: faixa rasa clara e contorno escuro junto à margem.
+        if (best === WATER && sec !== WATER && sec !== -1) {
+          if (m < 0.32) { const k = (1 - m / 0.32) * 0.5; R += (168 - R) * k; G += (212 - G) * k; B += (204 - B) * k; }
+          if (m < 0.045) { R = 34; G = 44; B = 40; }
+        }
+        if (sec === WATER && best !== WATER && m < 0.035) { R = 34; G = 44; B = 40; }
+        // A mata faz sombra no chão vizinho e tem borda escura.
+        if (sec === FOREST && best !== FOREST && m < 0.14) { const k = 0.3 * (1 - m / 0.14); R *= 1 - k; G *= 1 - k; B *= 1 - k; }
+        if (best === FOREST && sec !== FOREST && m < 0.05) { R *= 0.7; G *= 0.7; B *= 0.7; }
+        const light = 1 + n * 0.16;
+        const p = i * 4;
+        o[p] = R * light; o[p + 1] = G * light; o[p + 2] = B * light;
+        o[p + 3] = sec === 0 && m < 0.08 ? 255 * (0.45 + m / 0.145) : 255;
+      }
+    }
+    bg.putImageData(out, 0, 0);
+    const url = big.toDataURL('image/png');
+    if (groundCache.size > 8) groundCache.delete(groundCache.keys().next().value);
+    groundCache.set(key, url);
+    return url;
+  }
+
+  // Imagem do chão do campo salvo, se o tamanho bater com o do combate.
+  function groundImage(db, width, height) {
+    const map = load(db);
+    if (width !== undefined && (map.width !== width || map.height !== height)) return null;
+    return renderGround(map, 48);
   }
 
   // ---------- editor (opções da tela de combate) ----------
-  const TERRAIN_MARK = Object.fromEntries(BRUSHES.map((b) => [b.id, b.mark]));
+  const OBJECT_BRUSHES = [
+    { id: 'wall', label: 'Parede' },
+    { id: 'half_cover', label: 'Árvore' },
+    { id: 'three_quarters_cover', label: 'Rocha' },
+    { id: 'clear', label: 'Remover objeto' },
+  ];
+  const BRUSH_SIZES = [{ id: 1, label: 'P' }, { id: 2, label: 'M' }, { id: 3, label: 'G' }, { id: 5, label: 'GG' }];
+  const HISTORY = 40;
+
+  const snapshot = (map) => JSON.stringify({ name: map.name, layout: map.layout, width: map.width, height: map.height, ground: map.ground, objects: map.objects, marks: map.marks });
 
   // place (opcional): { units, layout(map), set(key, x, y), reset() } para posicionar os combatentes.
   function editor(ctx, place) {
     const { h } = RPG.ui.dom;
     const { button, portrait } = RPG.ui.components;
     const st = ctx.state;
-    if (!st.bf) st.bf = { brush: 'wall', seed: 1, mode: 'paint', placing: null };
+    if (!st.bf) st.bf = {};
     const ui = st.bf;
-    if (!ui.mode || (ui.mode === 'place' && !place)) ui.mode = 'paint';
+    ui.mode = ['ground', 'erase', 'path', 'objects', 'marks', 'place', 'layers'].includes(ui.mode) ? ui.mode : 'ground';
+    if (ui.mode === 'place' && !place) ui.mode = 'ground';
+    ui.biome = BIOME_CHAR[ui.biome] ? ui.biome : 'grass';
+    ui.object = OBJECT_BRUSHES.some((b) => b.id === ui.object) ? ui.object : 'half_cover';
+    ui.size = BRUSH_SIZES.some((s) => s.id === ui.size) ? ui.size : 2;
+    ui.pathKind = PATH_KINDS.some((k) => k.id === ui.pathKind) ? ui.pathKind : 'river';
+    ui.pathWidth = PATH_WIDTHS.some((k) => k.id === ui.pathWidth) ? ui.pathWidth : PATH_WIDTHS[1].id;
+    ui.pathPts = ui.mode === 'path' && Array.isArray(ui.pathPts) ? ui.pathPts : [];
+    ui.stamp = STAMP[ui.stamp] ? ui.stamp : 'poi';
+    ui.layers = { objects: true, marks: true, dm: true, grid: true, ...(ui.layers || {}) };
+    ui.undo = ui.undo || [];
+    ui.redo = ui.redo || [];
     const placing = ui.mode === 'place';
     const map = load(ctx.db);
     const image = RPG.ui.battlefield.image(ctx.db);
-    const commit = async (next, message) => {
+    const ground = renderGround(map, 48);
+    const commit = async (next, message, keepRedo) => {
+      ui.undo.push(snapshot(map));
+      if (ui.undo.length > HISTORY) ui.undo.shift();
+      if (!keepRedo) ui.redo = [];
       if (await save(ctx, next) && message) ctx.toast.success(message);
     };
-    const newSeed = () => { ui.seed = Math.floor(Math.random() * 1e9) + 1; return ui.seed; };
+    const restore = async (from, to) => {
+      const text = from.pop();
+      if (!text) return;
+      to.push(snapshot(map));
+      await save(ctx, normalize(JSON.parse(text)));
+    };
+    const newSeed = () => Math.floor(Math.random() * 1e9) + 1;
 
-    // Onde cada combatente está (manual ou automático) e quem ocupa cada quadrado.
+    // Combatentes: onde cada um está (manual ou automático).
     const units = place ? place.units : [];
     const spots = place ? place.layout(map) : {};
     const at = new Map();
@@ -16999,28 +17628,88 @@ window.RPG = { data: {"active_effects":[],"armors":[{"id":"padded_armor","item_i
       title: `${u.name}${auto ? ' (posição automática)' : ''}`,
     }, portrait(u.row, { size: 'xs', decorative: true }));
 
-    // Pintura: muda o quadrado na hora e grava ao soltar o botão.
-    const cells = new Map(map.cells.map((c) => [`${c.x},${c.y}`, c.terrain]));
-    const BLOCKING = ['wall', 'half_cover', 'three_quarters_cover'];
+    // Objetos por quadrado (parede, árvore, rocha).
+    const objects = new Map(map.objects.map((c) => [`${c.x},${c.y}`, c.terrain]));
     let painting = false;
     let dirty = false;
-    const paint = (el, x, y) => {
+    const paintObject = (el, x, y) => {
       const k = `${x},${y}`;
-      const t = ui.brush === 'clear' ? null : ui.brush;
-      if ((cells.get(k) || null) === t) return;
-      if (t) cells.set(k, t); else cells.delete(k);
+      const t = ui.object === 'clear' ? null : ui.object;
+      if ((objects.get(k) || null) === t) return;
+      if (t) objects.set(k, t); else objects.delete(k);
       el.className = ['bf-cell', t && `terrain-${t}`].filter(Boolean).join(' ');
       dirty = true;
     };
+
+    // Objetos ao arrastar: preenche todos os quadrados entre o último e o atual.
+    let lastCell = null;
+    const objectsTo = (event) => {
+      const first = board.querySelector('.bf-cell');
+      if (!first || !lastCell) return;
+      const rect = first.getBoundingClientRect();
+      const x = Math.floor((event.clientX - rect.left) / rect.width);
+      const y = Math.floor((event.clientY - rect.top) / rect.width);
+      if (x < 0 || y < 0 || x >= map.width || y >= map.height) return;
+      const steps = Math.max(Math.abs(x - lastCell.x), Math.abs(y - lastCell.y));
+      for (let s = 1; s <= steps; s += 1) {
+        const cx = Math.round(lastCell.x + ((x - lastCell.x) * s) / steps);
+        const cy = Math.round(lastCell.y + ((y - lastCell.y) * s) / steps);
+        const el = board.querySelector(`[data-testid="bf-cell-${cx}-${cy}"]`);
+        if (el) paintObject(el, cx, cy);
+      }
+      lastCell = { x, y };
+    };
+
+    // Pincel de chão: pinta círculos de pedacinhos e mostra uma prévia rápida enquanto arrasta.
+    const chars = map.ground.split('');
+    const row = map.width * SUB;
+    let frame = 0;
+    let board = null;
+    let last = null;
+    const dab = (cx, cy, rad, ch) => {
+      for (let y = Math.floor(cy - rad); y <= Math.ceil(cy + rad); y += 1) {
+        for (let x = Math.floor(cx - rad); x <= Math.ceil(cx + rad); x += 1) {
+          if (x < 0 || y < 0 || x >= row || y >= map.height * SUB) continue;
+          if ((x + 0.5 - cx) ** 2 + (y + 0.5 - cy) ** 2 > rad * rad + 0.3) continue;
+          const i = y * row + x;
+          if (chars[i] !== ch) { chars[i] = ch; dirty = true; }
+        }
+      }
+    };
+    const brushAt = (event) => {
+      const first = board.querySelector('.bf-cell');
+      if (!first) return;
+      const rect = first.getBoundingClientRect();
+      const size = rect.width;
+      const cx = ((event.clientX - rect.left) / size) * SUB;
+      const cy = ((event.clientY - rect.top) / size) * SUB;
+      const rad = ui.size;
+      const ch = ui.mode === 'erase' ? '0' : BIOME_CHAR[ui.biome];
+      // Liga o ponto anterior ao atual para o traço não ficar com buracos ao arrastar rápido.
+      const from = last || { x: cx, y: cy };
+      const steps = Math.max(1, Math.ceil(Math.hypot(cx - from.x, cy - from.y) / Math.max(0.5, rad * 0.5)));
+      for (let s = 1; s <= steps; s += 1) dab(from.x + ((cx - from.x) * s) / steps, from.y + ((cy - from.y) * s) / steps, rad, ch);
+      last = { x: cx, y: cy };
+      if (dirty && !frame) {
+        frame = globalThis.requestAnimationFrame(() => {
+          frame = 0;
+          const url = renderGround({ ...map, ground: chars.join('') }, 16);
+          board.style.setProperty('--ground', url ? `url("${url}")` : 'none');
+        });
+      }
+    };
     const finish = () => {
+      last = null;
       if (!painting) return;
       painting = false;
       if (!dirty) return;
       dirty = false;
       const next = { ...map, layout: map.layout === 'original' ? 'custom' : map.layout,
-        cells: [...cells.entries()].map(([k, terrain]) => { const [x, y] = k.split(',').map(Number); return { x, y, terrain }; }) };
+        ground: chars.join(''),
+        objects: [...objects.entries()].map(([k, terrain]) => { const [x, y] = k.split(',').map(Number); return { x, y, terrain }; }) };
       commit(next);
     };
+
     // Posicionar: escolhe um combatente e clica no quadrado de destino.
     const nextUnplaced = (skip) => {
       const manual = new Set(Object.entries(spots).filter(([, s]) => s && !s.auto).map(([k]) => k));
@@ -17035,31 +17724,189 @@ window.RPG = { data: {"active_effects":[],"armors":[{"id":"padded_armor","item_i
         return;
       }
       if (here && here.unit.key === ui.placing) { ui.placing = null; ctx.refresh(); return; }
-      if (BLOCKING.includes(cells.get(`${x},${y}`))) { ctx.toast.error('Esse quadrado está bloqueado pelo terreno.'); return; }
+      if (OBJECTS.includes(objects.get(`${x},${y}`))) { ctx.toast.error('Esse quadrado está bloqueado por um objeto.'); return; }
       if (here && !here.auto) { ctx.toast.error(`${here.unit.name} já está nesse quadrado.`); return; }
       place.set(ui.placing, x, y);
       ui.placing = nextUnplaced(ui.placing);
       ctx.refresh();
     };
 
-    const board = h('div', {
-      class: ['bf-board', image && 'has-battlefield', placing && 'is-placing'], testid: 'bf-board', role: 'grid',
+    // Posição do ponteiro em quadrados (com fração).
+    const pointAt = (event) => {
+      const first = board.querySelector('.bf-cell');
+      const rect = first.getBoundingClientRect();
+      return { x: (event.clientX - rect.left) / rect.width, y: (event.clientY - rect.top) / rect.width };
+    };
+    const inside = (p) => p.x >= 0 && p.y >= 0 && p.x < map.width && p.y < map.height;
+    const snap = (v) => Math.round(v * 4) / 4;
+    const custom = () => (map.layout === 'original' ? 'custom' : map.layout);
+
+    // Caminho: clica para marcar pontos, clique duplo (ou Concluir) desenha a curva no chão.
+    const pathKind = PATH_KINDS.find((k) => k.id === ui.pathKind);
+    const SVG = 'http://www.w3.org/2000/svg';
+    let preview = null;
+    let previewLine = null;
+    let previewDots = null;
+    if (ui.mode === 'path' && globalThis.document) {
+      preview = globalThis.document.createElementNS(SVG, 'svg');
+      preview.setAttribute('class', 'bf-path-preview');
+      preview.setAttribute('viewBox', `0 0 ${map.width} ${map.height}`);
+      preview.setAttribute('preserveAspectRatio', 'none');
+      preview.setAttribute('aria-hidden', 'true');
+      previewLine = globalThis.document.createElementNS(SVG, 'path');
+      previewLine.setAttribute('fill', 'none');
+      previewLine.setAttribute('stroke', pathKind.color);
+      previewLine.setAttribute('stroke-width', String((ui.pathWidth * 2) / SUB));
+      previewLine.setAttribute('stroke-linecap', 'round');
+      previewLine.setAttribute('stroke-linejoin', 'round');
+      previewLine.setAttribute('opacity', '0.6');
+      previewDots = globalThis.document.createElementNS(SVG, 'g');
+      preview.append(previewLine, previewDots);
+    }
+    const drawPreview = (cursor) => {
+      if (!preview) return;
+      const pts = cursor && ui.pathPts.length ? ui.pathPts.concat([cursor]) : ui.pathPts;
+      const curve = smooth(pts, 4);
+      previewLine.setAttribute('d', curve.length > 1 ? curve.map((p, i) => `${i ? 'L' : 'M'}${p.x.toFixed(2)} ${p.y.toFixed(2)}`).join(' ') : '');
+      previewDots.replaceChildren(...ui.pathPts.map((p) => {
+        const c = globalThis.document.createElementNS(SVG, 'circle');
+        c.setAttribute('cx', p.x); c.setAttribute('cy', p.y); c.setAttribute('r', '0.14');
+        c.setAttribute('fill', '#ffd86b'); c.setAttribute('stroke', '#000'); c.setAttribute('stroke-width', '0.04');
+        return c;
+      }));
+    };
+    const addPathPoint = (event) => {
+      const p = pointAt(event);
+      const lastPt = ui.pathPts[ui.pathPts.length - 1];
+      if (lastPt && Math.hypot(lastPt.x - p.x, lastPt.y - p.y) < 0.3) return;
+      ui.pathPts.push({ x: Math.round(p.x * 100) / 100, y: Math.round(p.y * 100) / 100 });
+      drawPreview(null);
+    };
+    const finishPath = () => {
+      const pts = ui.pathPts;
+      if (pts.length < 2) { ctx.toast.error('Marque pelo menos dois pontos no mapa.'); return; }
+      ui.pathPts = [];
+      const next = strokePath({ ...map, layout: custom() }, pts, pathKind.biome, ui.pathWidth, pathKind.wobble, newSeed());
+      commit(next, `${pathKind.label} desenhado.`);
+    };
+
+    // Marcadores: clica no mapa para pôr; arrasta para mover; a barrinha muda o texto.
+    const marks = map.marks;
+    const selMark = ui.mode === 'marks' ? marks.find((m) => m.id === ui.markId) : null;
+    let drag = null;
+    const updateMark = (patch) => commit({ ...map, marks: marks.map((m) => (m.id === selMark.id ? { ...m, ...patch } : m)) });
+    const startDrag = (event, m) => {
+      if (ui.mode !== 'marks') return;
+      event.preventDefault();
+      event.stopPropagation();
+      const el = event.currentTarget;
+      try { el.setPointerCapture(event.pointerId); } catch (_) { /* sem captura */ }
+      drag = { m, el, moved: false, x: m.x, y: m.y };
+      if (ui.markId !== m.id) { ui.markId = m.id; drag.select = true; }
+    };
+    const moveDrag = (event) => {
+      if (!drag) return;
+      const p = pointAt(event);
+      const x = snap(Math.max(0.1, Math.min(map.width - 0.1, p.x)));
+      const y = snap(Math.max(0.1, Math.min(map.height - 0.1, p.y)));
+      if (x === drag.x && y === drag.y) return;
+      drag.moved = true; drag.x = x; drag.y = y;
+      drag.el.style.left = `${(x / map.width) * 100}%`;
+      drag.el.style.top = `${(y / map.height) * 100}%`;
+    };
+    const endDrag = () => {
+      if (!drag) return;
+      const d = drag;
+      drag = null;
+      if (d.moved) commit({ ...map, marks: marks.map((m) => (m.id === d.m.id ? { ...m, x: d.x, y: d.y } : m)) });
+      else if (d.select) ctx.refresh();
+    };
+    const addMark = (event) => {
+      const p = pointAt(event);
+      if (!inside(p)) return;
+      const s = STAMP[ui.stamp];
+      const id = `m${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`;
+      ui.markId = id;
+      commit({ ...map, marks: [...marks, { id, kind: s.id, x: snap(p.x), y: snap(p.y), text: s.id === 'text' ? 'Texto' : s.label, dm: Boolean(ui.dmOnly) }] });
+    };
+
+    const brushing = ui.mode === 'ground' || ui.mode === 'erase';
+    const pointing = ui.mode === 'path' || ui.mode === 'marks';
+    const styles = { '--columns': map.width, '--ground': ground ? `url("${ground}")` : 'none' };
+    if (image) styles['--battlefield'] = `url("${image}")`;
+    board = h('div', {
+      class: ['bf-board', 'has-ground', `mode-${ui.mode}`, image && 'has-battlefield', placing && 'is-placing', brushing && 'is-brushing',
+        pointing && 'is-pointing', !ui.layers.objects && 'hide-objects', !ui.layers.marks && 'hide-marks', !ui.layers.dm && 'hide-dm',
+        !ui.layers.grid && 'hide-grid'],
+      testid: 'bf-board', role: 'grid', style: styles,
       'aria-label': placing
         ? `Posições dos combatentes, ${map.width} por ${map.height}. Escolha um combatente e clique no quadrado.`
-        : `Desenho do campo de batalha, ${map.width} por ${map.height}. Clique ou arraste para pintar.`,
-      style: image ? { '--columns': map.width, '--battlefield': `url("${image}")` } : { '--columns': map.width },
-      onPointerleave: finish, onPointerup: finish,
-    }, Array.from({ length: map.height }, (_, y) => Array.from({ length: map.width }, (__, x) => {
-      const t = cells.get(`${x},${y}`) || null;
+        : `Campo de batalha, ${map.width} por ${map.height}. Clique ou arraste para pintar.`,
+      onDblclick: (event) => { if (ui.mode === 'path') { event.preventDefault(); finishPath(); } },
+      onPointerdown: (event) => {
+        if (ui.mode === 'path') { event.preventDefault(); if (inside(pointAt(event))) addPathPoint(event); return; }
+        if (ui.mode === 'marks') {
+          if (event.target.closest && event.target.closest('.bf-mark-bar, .map-mark')) return;
+          event.preventDefault();
+          addMark(event);
+          return;
+        }
+        if (!brushing) return;
+        event.preventDefault();
+        painting = true;
+        last = null;
+        if (event.currentTarget.setPointerCapture) { try { event.currentTarget.setPointerCapture(event.pointerId); } catch (_) { /* sem captura */ } }
+        brushAt(event);
+      },
+      onPointermove: (event) => {
+        if (brushing) {
+          const first = board.querySelector('.bf-cell');
+          const cursor = board.querySelector('.bf-brush');
+          if (first && cursor) {
+            const size = first.getBoundingClientRect().width;
+            const box = board.getBoundingClientRect();
+            const d = (ui.size * 2 * size) / SUB;
+            Object.assign(cursor.style, { width: `${d}px`, height: `${d}px`, left: `${event.clientX - box.left - d / 2}px`, top: `${event.clientY - box.top - d / 2}px`, opacity: '1' });
+          }
+        }
+        if (painting && brushing) brushAt(event);
+        if (painting && ui.mode === 'objects') objectsTo(event);
+        if (ui.mode === 'path' && ui.pathPts.length) drawPreview(pointAt(event));
+        if (drag) moveDrag(event);
+      },
+      onPointerleave: () => { const cursor = board.querySelector('.bf-brush'); if (cursor) cursor.style.opacity = '0'; drawPreview(null); finish(); },
+      onPointerup: () => { endDrag(); finish(); },
+    },
+    h('span', { class: 'bf-brush', 'aria-hidden': 'true' }),
+    markLayer(map, marks, { className: 'bf-marks', interactive: ui.mode === 'marks', picked: selMark && selMark.id, onPointerdown: startDrag }),
+    preview,
+    selMark ? h('div', {
+      class: ['bf-mark-bar', selMark.y < 1.6 && 'is-below'], testid: 'bf-mark-bar',
+      style: { left: `calc(4px + ${(selMark.x / map.width) * 100}% - ${(selMark.x / map.width) * 8}px)`, top: `calc(4px + ${(selMark.y / map.height) * 100}% - ${(selMark.y / map.height) * 8}px)` },
+      onPointerdown: (event) => event.stopPropagation(),
+    },
+    h('input', {
+      type: 'text', value: selMark.text, maxlength: 60, testid: 'bf-mark-text', 'aria-label': 'Texto do marcador', placeholder: 'Nome do lugar',
+      onChange: (event) => updateMark({ text: event.target.value.trim() }),
+      onKeydown: (event) => { if (event.key === 'Enter') event.target.blur(); },
+    }),
+    h('button', { type: 'button', class: ['bf-mini', selMark.dm && 'is-active'], testid: 'bf-mark-dm', 'aria-pressed': selMark.dm ? 'true' : 'false',
+      title: 'Só o Mestre vê este marcador', onClick: () => updateMark({ dm: !selMark.dm }) }, '👁 Só Mestre'),
+    h('button', { type: 'button', class: 'bf-mini is-danger', testid: 'bf-mark-delete', title: 'Apagar marcador', 'aria-label': 'Apagar marcador',
+      onClick: () => { ui.markId = null; commit({ ...map, marks: marks.filter((m) => m.id !== selMark.id) }); } }, '🗑'),
+    h('button', { type: 'button', class: 'bf-mini', testid: 'bf-mark-close', title: 'Fechar', 'aria-label': 'Fechar',
+      onClick: () => { ui.markId = null; ctx.refresh(); } }, '✕')) : null,
+    Array.from({ length: map.height }, (_, y) => Array.from({ length: map.width }, (__, x) => {
+      const t = objects.get(`${x},${y}`) || null;
       const here = at.get(`${x},${y}`);
       return h('span', {
         class: ['bf-cell', t && `terrain-${t}`], testid: `bf-cell-${x}-${y}`,
         onPointerdown: (event) => {
+          if (ui.mode !== 'objects' && !placing) return;
           event.preventDefault();
           if (placing) { placeAt(x, y); return; }
-          painting = true; paint(event.currentTarget, x, y);
+          painting = true; lastCell = { x, y }; paintObject(event.currentTarget, x, y);
         },
-        onPointerenter: (event) => { if (painting) paint(event.currentTarget, x, y); },
       }, here ? unitToken(here.unit, here.auto) : null);
     })));
 
@@ -17076,19 +17923,37 @@ window.RPG = { data: {"active_effects":[],"armors":[{"id":"padded_armor","item_i
     const layoutSelect = h('select', { id: 'bf-layout', testid: 'bf-layout' },
       LAYOUTS.map((l) => h('option', { value: l.id, selected: (map.layout === l.id) ? true : null }, l.label)));
 
-    const modeSwitch = place ? h('div', { class: 'segmented-group', role: 'group', 'aria-label': 'O que editar' },
-      button({ label: 'Terreno', testid: 'bf-mode-paint', ariaPressed: !placing,
-        onClick: () => { ui.mode = 'paint'; ctx.refresh(); } }),
-      button({ label: 'Posicionar combatentes', testid: 'bf-mode-place', ariaPressed: placing,
-        onClick: () => { ui.mode = 'place'; if (!ui.placing) ui.placing = nextUnplaced(null); ctx.refresh(); } })) : null;
+    // Barra de ferramentas flutuante, no estilo dos editores de mapa.
+    const tool = (mode, label, icon) => h('button', {
+      type: 'button', class: ['bf-tool', ui.mode === mode && 'is-active'], testid: `bf-mode-${mode}`, title: label,
+      'aria-pressed': ui.mode === mode ? 'true' : 'false',
+      onClick: () => { ui.mode = mode; if (mode === 'place' && !ui.placing) ui.placing = nextUnplaced(null); ctx.refresh(); },
+    }, h('span', { class: 'bf-tool-icon', 'aria-hidden': 'true' }, icon), h('span', { class: 'bf-tool-label' }, label));
+    const action = (testid, label, icon, onClick, disabled) => h('button', {
+      type: 'button', class: 'bf-tool', testid, title: label, disabled: disabled ? true : null, onClick,
+    }, h('span', { class: 'bf-tool-icon', 'aria-hidden': 'true' }, icon), h('span', { class: 'bf-tool-label' }, label));
 
-    const paintTools = h('div', { class: 'segmented-group', role: 'group', 'aria-label': 'Pincel' },
-      BRUSHES.map((b) => button({
-        label: b.label, testid: `bf-brush-${b.id}`, ariaPressed: ui.brush === b.id,
-        onClick: () => { ui.brush = b.id; ctx.refresh(); },
-      })),
-      button({ label: 'Limpar tudo', testid: 'bf-clear', variant: 'ghost',
-        onClick: () => commit({ ...map, layout: 'blank', cells: [] }, 'Campo limpo.') }));
+    const swatch = (testid, label, active, art, onClick) => h('button', {
+      type: 'button', class: ['bf-swatch', active && 'is-active'], testid, title: label, 'aria-pressed': active ? 'true' : 'false', onClick,
+    }, h('span', { class: 'bf-swatch-art', style: art }), h('span', { class: 'bf-swatch-label' }, label));
+
+    const groundSwatches = h('div', { class: 'bf-swatches', role: 'group', 'aria-label': 'Tipo de chão' },
+      BIOMES.map((b) => swatch(`bf-biome-${b.id}`, b.label, ui.mode === 'ground' && ui.biome === b.id,
+        { 'background-image': `url("${texture(b.id).url}")` },
+        () => { ui.biome = b.id; ui.mode = 'ground'; ctx.refresh(); })),
+      h('div', { class: 'bf-sizes', role: 'group', 'aria-label': 'Tamanho do pincel' },
+        h('span', { class: 'bf-sizes-title' }, 'Pincel'),
+        BRUSH_SIZES.map((s) => h('button', {
+          type: 'button', class: ['bf-size', ui.size === s.id && 'is-active'], testid: `bf-size-${s.id}`,
+          'aria-pressed': ui.size === s.id ? 'true' : 'false', title: `Pincel ${s.label}`,
+          onClick: () => { ui.size = s.id; ctx.refresh(); },
+        }, h('span', { style: { width: `${6 + s.id * 3}px`, height: `${6 + s.id * 3}px` } })))));
+
+    const objectSwatches = h('div', { class: 'bf-swatches', role: 'group', 'aria-label': 'Objeto' },
+      OBJECT_BRUSHES.map((b) => swatch(`bf-object-${b.id}`, b.label, ui.object === b.id,
+        null, () => { ui.object = b.id; ctx.refresh(); })));
+    for (const el of objectSwatches.querySelectorAll('.bf-swatch-art')) el.classList.add('is-object');
+    OBJECT_BRUSHES.forEach((b, i) => objectSwatches.children[i].querySelector('.bf-swatch-art').classList.add(`art-${b.id}`));
 
     const roster = (team, title) => {
       const list = units.filter((u) => u.team === team);
@@ -17106,14 +17971,78 @@ window.RPG = { data: {"active_effects":[],"armors":[{"id":"padded_armor","item_i
         }));
     };
     const picked = units.find((u) => u.key === ui.placing);
-    const placeTools = placing ? h('div', { class: 'stack' },
+    const placeTools = h('div', { class: 'bf-place stack' },
       roster('players', 'Jogadores'), roster('enemies', 'Inimigos'),
-      h('div', { class: 'card-actions' },
+      h('div', { class: 'bf-place-foot' },
+        h('p', { class: 'muted', role: 'status', testid: 'bf-place-hint' }, picked
+          ? `Clique no quadrado onde ${picked.name} começa.`
+          : 'Escolha um combatente (ou clique num token no mapa) para mudar onde ele começa.'),
         button({ label: 'Voltar ao automático', testid: 'bf-place-reset', variant: 'ghost',
-          onClick: () => { place.reset(); ui.placing = nextUnplaced(null); ctx.refresh(); } })),
-      h('p', { class: 'muted', role: 'status', testid: 'bf-place-hint' }, picked
-        ? `Clique no quadrado onde ${picked.name} começa.`
-        : 'Escolha um combatente acima (ou clique num token no mapa) para mudar onde ele começa.')) : null;
+          onClick: () => { place.reset(); ui.placing = nextUnplaced(null); ctx.refresh(); } })));
+
+    drawPreview(null);
+    const chip = (testid, label, active, onClick, extra) => h('button', {
+      type: 'button', class: ['bf-chip-toggle', active && 'is-active'], testid, 'aria-pressed': active ? 'true' : 'false', onClick,
+    }, extra || null, label);
+
+    const pathTools = h('div', { class: 'bf-swatches bf-path-tools' },
+      PATH_KINDS.map((k) => swatch(`bf-path-${k.id}`, k.label, ui.pathKind === k.id,
+        { 'background-image': `url("${texture(k.biome).url}")` }, () => { ui.pathKind = k.id; ctx.refresh(); })),
+      h('div', { class: 'bf-sizes', role: 'group', 'aria-label': 'Largura do caminho' },
+        h('span', { class: 'bf-sizes-title' }, 'Largura'),
+        PATH_WIDTHS.map((wd) => h('button', {
+          type: 'button', class: ['bf-size', ui.pathWidth === wd.id && 'is-active'], testid: `bf-path-width-${wd.label}`,
+          'aria-pressed': ui.pathWidth === wd.id ? 'true' : 'false', title: wd.label,
+          onClick: () => { ui.pathWidth = wd.id; ctx.refresh(); },
+        }, h('span', { style: { width: `${4 + wd.id * 3}px`, height: `${4 + wd.id * 3}px` } })))),
+      h('div', { class: 'bf-path-actions' },
+        h('span', { class: 'bf-hint' }, 'Clique para marcar pontos · clique duplo termina'),
+        button({ label: 'Concluir', testid: 'bf-path-done', variant: 'primary', onClick: finishPath }),
+        button({ label: 'Cancelar', testid: 'bf-path-cancel', variant: 'ghost', onClick: () => { ui.pathPts = []; ctx.refresh(); } })));
+
+    const stampTools = h('div', { class: 'bf-swatches' },
+      STAMPS.map((s) => h('button', {
+        type: 'button', class: ['bf-swatch', ui.stamp === s.id && 'is-active'], testid: `bf-stamp-${s.id}`, title: s.label,
+        'aria-pressed': ui.stamp === s.id ? 'true' : 'false', onClick: () => { ui.stamp = s.id; ctx.refresh(); },
+      }, h('span', { class: ['bf-swatch-art', 'bf-stamp-art', s.id === 'text' && 'is-text'] }, s.icon), h('span', { class: 'bf-swatch-label' }, s.label))),
+      h('div', { class: 'bf-path-actions' },
+        chip('bf-stamp-dm', 'Só o Mestre vê', Boolean(ui.dmOnly), () => { ui.dmOnly = !ui.dmOnly; ctx.refresh(); }, h('span', { 'aria-hidden': 'true' }, '👁 ')),
+        h('span', { class: 'bf-hint' }, 'Clique no mapa para pôr · arraste para mover · clique num marcador para editar')));
+
+    const LAYER_LIST = [
+      { id: 'grid', label: 'Grade' },
+      { id: 'objects', label: 'Objetos' },
+      { id: 'marks', label: 'Marcadores e rótulos' },
+      { id: 'dm', label: 'Camada do Mestre' },
+    ];
+    const layerTools = h('div', { class: 'bf-layers', role: 'group', 'aria-label': 'Camadas visíveis' },
+      LAYER_LIST.map((l) => chip(`bf-layer-${l.id}`, l.label, ui.layers[l.id], () => { ui.layers[l.id] = !ui.layers[l.id]; ctx.refresh(); },
+        h('span', { class: 'bf-eye', 'aria-hidden': 'true' }, ui.layers[l.id] ? '👁' : '—'))),
+      h('span', { class: 'bf-hint' }, `${marks.filter((m) => m.dm).length} marcador(es) só do Mestre · os jogadores nunca veem a camada do Mestre`));
+
+    let panel = groundSwatches;
+    if (ui.mode === 'objects') panel = objectSwatches;
+    if (ui.mode === 'path') panel = pathTools;
+    if (ui.mode === 'marks') panel = stampTools;
+    if (ui.mode === 'layers') panel = layerTools;
+    if (placing) panel = placeTools;
+
+    const dock = h('div', { class: 'bf-dock' },
+      h('div', { class: 'bf-dock-panel' }, panel),
+      h('div', { class: 'bf-dock-tools', role: 'toolbar', 'aria-label': 'Ferramentas do mapa' },
+        tool('ground', 'Chão', '🖌'),
+        tool('erase', 'Borracha', '⌫'),
+        tool('path', 'Caminho', '〰'),
+        tool('objects', 'Objetos', '▲'),
+        tool('marks', 'Marcadores', '⚑'),
+        place ? tool('place', 'Posicionar', '♟') : null,
+        h('span', { class: 'bf-sep', 'aria-hidden': 'true' }),
+        tool('layers', 'Camadas', '☰'),
+        h('span', { class: 'bf-sep', 'aria-hidden': 'true' }),
+        action('bf-undo', 'Desfazer', '↶', () => restore(ui.undo, ui.redo), !ui.undo.length),
+        action('bf-redo', 'Refazer', '↷', () => restore(ui.redo, ui.undo), !ui.redo.length),
+        h('span', { class: 'bf-sep', 'aria-hidden': 'true' }),
+        action('bf-clear', 'Limpar', '✕', () => commit({ ...map, layout: 'blank', ground: emptyGround(map.width, map.height), objects: [], marks: [] }, 'Campo limpo.'))));
 
     return h('div', { class: 'stack', testid: 'bf-editor' },
       h('h3', null, 'Formato do campo'),
@@ -17128,13 +18057,12 @@ window.RPG = { data: {"active_effects":[],"armors":[{"id":"padded_armor","item_i
           },
         })),
       h('h3', null, `Editar o campo — ${map.width} × ${map.height}`),
-      modeSwitch,
-      placing ? placeTools : paintTools,
-      h('div', { class: 'bf-scroll' }, board),
-      placing ? null : h('p', { class: 'muted' }, 'Paredes, árvores e rochas bloqueiam o quadrado; água custa o dobro para andar.'));
+      h('div', { class: 'bf-stage' }, h('div', { class: 'bf-scroll' }, board), dock),
+      placing ? null : h('p', { class: 'muted bf-help' },
+        'Água, lama e mata fechada viram terreno difícil no quadrado em que cobrem metade ou mais. Paredes, árvores e rochas bloqueiam o quadrado. Marcadores são só desenho: não mudam as regras.'));
   }
 
-  RPG.ui.battlefieldMap = { load, save, editor, fromDescription, fromLayout, LAYOUTS, NOTE_ID };
+  RPG.ui.battlefieldMap = { load, save, editor, fromDescription, fromLayout, renderGround, groundImage, marksFor, strokePath, LAYOUTS, NOTE_ID, SUB, BIOMES, STAMPS };
 })(globalThis.RPG = globalThis.RPG || {});
 
 </script>
@@ -17735,7 +18663,7 @@ window.RPG = { data: {"active_effects":[],"armors":[{"id":"padded_armor","item_i
 
     const board = combatBoard.render({
       state, db: ctx.db, cursor: ctx.state.cursor, current: v.current, selected: ctx.state.inspect,
-      ...marks,
+      ...marks, dm: !ctx.player,
       onCursor: (x, y) => { ctx.state.cursor = { x, y }; },
       onCell: (x, y) => onCell(ctx, v, x, y),
     });
